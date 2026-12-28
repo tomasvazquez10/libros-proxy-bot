@@ -109,7 +109,7 @@ async def search_book(update: Update, context: ContextTypes.DEFAULT_TYPE):
     msg = await update.message.reply_text(f"Buscando «{query}»...")
 
     try:
-        async with AsyncSession(impersonate="chrome124", cookies=COOKIES, timeout=30) as session:
+        async with AsyncSession(impersonate="chrome124", cookies=COOKIES, timeout=30, http_version=1,) as session:
             resp = await session.post(
                 f"{ZLIB_DOMAIN}/eapi/book/search",
                 data={"message": query, "limit": 5},
